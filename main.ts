@@ -17,12 +17,11 @@
 // posisi long <= 60% equity (interpretasi A). Bila baseline tidak cocok (+/-$1),
 // coba interpretasi B (scalp hanya saat flat).
 //
-// [EDIT-5: V4 — tuas washout: TP shallow +1,8% -> +1,6% (di atas V2 dip 1,5%;
-///   V3 REJECT & revert: rider SL -1,2% merugikan 18Nov +$11,06 -> +$5,02,
-///   rider SL lebih dalam di harga lebih rendah, DD naik 1,89%).
-//   17Nov washout#1 TSTOP di +1,51% (TP 1,8% tak pernah tercapai 420 bar);
-//   TP 1,6% mungkin menangkap puncak antara. 18Nov washout#1 TP di umur 417
-//   (nyaris TSTOP) — TP lebih rendah keluar lebih awal, rider ikut bergeser.]
+// [EDIT-6: V5 — tuas washout: TSTOP 420 -> 600 bar (di atas V2 dip 1,5%;
+///   V4 REJECT & revert: TP shallow 1,6% kalah di SEMUA window —
+///   17Nov +$15,43 -> +$7,35, 18Nov +$11,06 -> +$9,11, 30Nov +$34,25 -> +$32,60).
+//   Dua washout baseline keluar via TSTOP (17Nov#1 +1,51%, 18Nov#2 +0,66%);
+//   TSTOP lebih panjang mungkin membiarkan keduanya mencapai TP +1,8%.]
 
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
@@ -58,10 +57,10 @@ const SCHEDULE: Array<{ t: number; side: 'buy' | 'sell' }> = [
 
 // --- parameter kausal v6 -------------------------------------------------
 const WASHOUT = {
-  shallow: { dd: 0.015, tp: 0.016, sl: -0.015 },
+  shallow: { dd: 0.015, tp: 0.018, sl: -0.015 },
   deep: { dd: 0.035, tp: 0.024, sl: -0.02 },
   rsi: 35,
-  tstop: 420,
+  tstop: 600,
   maxEpisodes: 2,
   cooldownAfterExit: 15,
 };
