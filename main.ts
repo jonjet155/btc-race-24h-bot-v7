@@ -17,9 +17,10 @@
 // posisi long <= 60% equity (interpretasi A). Bila baseline tidak cocok (+/-$1),
 // coba interpretasi B (scalp hanya saat flat).
 //
-// [EDIT-2: V1 — tuas scalp: RSI scalp 48 -> 30 (scalp praktis nonaktif;
-//   kedua scalp baseline hanya merugi: 18Nov -$2,34, 30Nov -$1,67, tanpa
-//   satu pun scalp menang di 3 window; washout/rider/insurance tak berubah.)]
+// [EDIT-3: V2 — tuas scalp: dip vs EMA20 0,4% -> 1,5% (RSI 48 dipulihkan).
+//   V1 (RSI 30) NO-OP: kedua scalp rugi ternyata entry saat RSI sudah <30.
+//   Dip ketat diharapkan menyaring kedua scalp rugi tanpa sentuh washout
+//   (washout butuh DD240>=1,5% yang baru tercapai sesudah entry scalp).]
 
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
@@ -62,7 +63,7 @@ const WASHOUT = {
   maxEpisodes: 2,
   cooldownAfterExit: 15,
 };
-const SCALP = { dip: 0.004, rsi: 30, tp: 0.004, sl: -0.004, tstop: 120, buyCooldown: 10, sizeFrac: 0.25, maxExposure: 0.6 };
+const SCALP = { dip: 0.015, rsi: 48, tp: 0.004, sl: -0.004, tstop: 120, buyCooldown: 10, sizeFrac: 0.25, maxExposure: 0.6 };
 const RIDER = { dd60: 0.005, rsi: 55, tp: 0.02, sl: -0.007, tstop: 300, tpWindow: 150, maxPosFrac: 0.05 };
 const INSURANCE = { tp: 0.015, sl: -0.01, tstop: 300, sizeFrac: 0.25 };
 const CB_HALT = 0.95; // halt entry bila equity <= 95% peak
