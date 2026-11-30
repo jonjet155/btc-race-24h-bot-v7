@@ -17,11 +17,10 @@
 // posisi long <= 60% equity (interpretasi A). Bila baseline tidak cocok (+/-$1),
 // coba interpretasi B (scalp hanya saat flat).
 //
-// [EDIT-8: V7 — tuas washout: RSI entry 35 -> 30 (di atas V2 dip 1,5%;
-///   V6 REJECT & revert: rider DD60 0,3% merugikan 18Nov +$11,06 -> +$10,84
-///   (entry lebih awal di harga lebih TINGGI 64990, SL -$9,67); 30Nov tetap).
-//   RSI lebih ketat = entry saat oversold lebih dalam, mungkin harga lebih
-//   rendah; risiko: entry tertunda/terlewat bila harga pulih sebelum RSI<30.]
+// [EDIT-9: V8 — tuas washout: RSI entry 30 -> 25 (di atas V2 dip 1,5% + V7).
+//   V7 KEEP: 30Nov +$34,25 -> +$34,82 (washout entry tertunda ke harga lebih
+//   rendah 58617,19, qty lebih besar), 17/18Nov tetap. SUM $61,31.
+//   RSI 25 = arah yang sama satu langkah lebih dalam; risiko entry terlewat.]
 
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
@@ -59,7 +58,7 @@ const SCHEDULE: Array<{ t: number; side: 'buy' | 'sell' }> = [
 const WASHOUT = {
   shallow: { dd: 0.015, tp: 0.018, sl: -0.015 },
   deep: { dd: 0.035, tp: 0.024, sl: -0.02 },
-  rsi: 30,
+  rsi: 25,
   tstop: 420,
   maxEpisodes: 2,
   cooldownAfterExit: 15,
