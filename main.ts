@@ -17,10 +17,13 @@
 // posisi long <= 60% equity (interpretasi A). Bila baseline tidak cocok (+/-$1),
 // coba interpretasi B (scalp hanya saat flat).
 //
-// [EDIT-9: V8 — tuas washout: RSI entry 30 -> 25 (di atas V2 dip 1,5% + V7).
-//   V7 KEEP: 30Nov +$34,25 -> +$34,82 (washout entry tertunda ke harga lebih
-//   rendah 58617,19, qty lebih besar), 17/18Nov tetap. SUM $61,31.
-//   RSI 25 = arah yang sama satu langkah lebih dalam; risiko entry terlewat.]
+// [EDIT-10 FINAL: v7 kausal = V2 + V7 (scalp dip EMA 1,5% + washout RSI 30).
+//   V8 REJECT & revert: washout RSI 25 kalah besar — 17Nov +$15,43 -> +$6,51,
+//   30Nov-kausal +$34,82 -> +$3,53 (entry washout terlewat).
+//   Final: 30Nov-kausal +$34,82 / 17Nov +$15,43 / 18Nov +$11,06,
+//   SUM $61,31, terburuk $11,06 — LOLOS GATE (SUM > $58,03, terburuk > $8,71).
+//   Tuas ditolak: V1 RSI scalp 30 (no-op), V3 rider SL -1,2%, V4 TP shallow
+//   1,6%, V5 TSTOP washout 600, V6 rider DD60 0,3%, V8 washout RSI 25.]
 
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
@@ -58,7 +61,7 @@ const SCHEDULE: Array<{ t: number; side: 'buy' | 'sell' }> = [
 const WASHOUT = {
   shallow: { dd: 0.015, tp: 0.018, sl: -0.015 },
   deep: { dd: 0.035, tp: 0.024, sl: -0.02 },
-  rsi: 25,
+  rsi: 30,
   tstop: 420,
   maxEpisodes: 2,
   cooldownAfterExit: 15,

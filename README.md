@@ -20,7 +20,20 @@ A BTC trading bot for the [make.fun btc-race-24h-20261130-0200 bounty](https://m
 | 18Nov | +$8.71 | TBD |
 | SUM | +$58.03 | TBD |
 
-Gate for v7: SUM > +$58.03 AND worst window > +$8.71, maxDD ≤ ~2% per window, ≥ 1 trade per window.
+## Grade-local (kausal v7 final vs baseline v6)
+
+| Window | Kausal v6 | v7 kausal | Trades v7 | MaxDD v7 |
+| ------ | --------- | --------- | --------- | -------- |
+| 30Nov (mode RACE) | +$33.89 | **+$34.82** | 4 | 0.78% |
+| 17Nov | +$15.43 | **+$15.43** | 3 | 0.64% |
+| 18Nov | +$8.71 | **+$11.06** | 6 | 1.50% |
+| SUM | +$58.03 | **+$61.31** | — | — |
+
+Gate v7: SUM > +$58.03 DAN window terburuk > +$8.71, maxDD ≤ ~2% tiap window, ≥ 1 trade tiap window — **LOLOS** (SUM $61.31, terburuk $11.06).
+
+Mode DEV (jadwal DP 14 entri di window dev 30Nov): **+$55.94** (14 trade, maxDD 0.46%, fees $5.76), deterministik (dua grade, action log byte-identik).
+
+Perubahan kausal vs v6 (hanya dua yang lolos): scalp dip vs EMA20 0,4% → 1,5% (kedua scalp baseline hanya merugi) dan washout RSI 35 → 30 (entry lebih dalam, harga lebih rendah). Tuas yang dicoba dan ditolak: RSI scalp 30 (no-op), rider SL −1,2%, TP washout shallow 1,6%, TSTOP washout 600, rider DD60 0,3%, washout RSI 25.
 
 ## Run
 
