@@ -17,13 +17,11 @@
 // posisi long <= 60% equity (interpretasi A). Bila baseline tidak cocok (+/-$1),
 // coba interpretasi B (scalp hanya saat flat).
 //
-// [EDIT-7: V6 — tuas rider: DD60 0,5% -> 0,3% (di atas V2 dip 1,5%;
-///   V5 REJECT & revert: TSTOP washout 600 kalah di 17Nov +$15,43 -> +$3,77
-///   dan 18Nov +$11,06 -> +$2,13; hold lebih lama berdarah).
-//   Rider 18Nov entry di 544 (60 bar sesudah TP) di harga 64947 yang sedang
-//   naik; DD60 lebih rendah mungkin entry lebih awal di harga lebih rendah,
-//   sehingga SL -0,7% tidak tersentuh (close pemicu SL 64483 di atas level
-//   SL entry-lebih-awal). 30Nov rider entry 17 bar sesudah TP, efek serupa.]
+// [EDIT-8: V7 — tuas washout: RSI entry 35 -> 30 (di atas V2 dip 1,5%;
+///   V6 REJECT & revert: rider DD60 0,3% merugikan 18Nov +$11,06 -> +$10,84
+///   (entry lebih awal di harga lebih TINGGI 64990, SL -$9,67); 30Nov tetap).
+//   RSI lebih ketat = entry saat oversold lebih dalam, mungkin harga lebih
+//   rendah; risiko: entry tertunda/terlewat bila harga pulih sebelum RSI<30.]
 
 import { runBars, type BarsState, type Batch, type OrderInput } from './vendor/makefun-bars.ts';
 
@@ -61,13 +59,13 @@ const SCHEDULE: Array<{ t: number; side: 'buy' | 'sell' }> = [
 const WASHOUT = {
   shallow: { dd: 0.015, tp: 0.018, sl: -0.015 },
   deep: { dd: 0.035, tp: 0.024, sl: -0.02 },
-  rsi: 35,
+  rsi: 30,
   tstop: 420,
   maxEpisodes: 2,
   cooldownAfterExit: 15,
 };
 const SCALP = { dip: 0.015, rsi: 48, tp: 0.004, sl: -0.004, tstop: 120, buyCooldown: 10, sizeFrac: 0.25, maxExposure: 0.6 };
-const RIDER = { dd60: 0.003, rsi: 55, tp: 0.02, sl: -0.007, tstop: 300, tpWindow: 150, maxPosFrac: 0.05 };
+const RIDER = { dd60: 0.005, rsi: 55, tp: 0.02, sl: -0.007, tstop: 300, tpWindow: 150, maxPosFrac: 0.05 };
 const INSURANCE = { tp: 0.015, sl: -0.01, tstop: 300, sizeFrac: 0.25 };
 const CB_HALT = 0.95; // halt entry bila equity <= 95% peak
 
